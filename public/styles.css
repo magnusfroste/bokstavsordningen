@@ -1,0 +1,107 @@
+:root{
+  --papper:#FBF7EF;
+  --kant:#E3D9C7;
+  --ink:#2C2A26;
+  --damp:#6E6758;
+  --accent:#6B4E8E;
+  --accent2:#8A6BB0;
+  --guld:#E8B94A;
+  --fel:#C9453D;
+  --gron:#4F8F52;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--papper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+
+/* ---------- startskärm ---------- */
+#startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
+.startinre{max-width:700px;width:100%;text-align:center;padding:8px 4px 20px}
+#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+h1{font-size:1.9rem;margin:.2rem 0 .4rem;letter-spacing:.4px}
+.starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0;text-align:left}
+.starttext.liten{color:var(--damp);font-size:.95rem;text-align:center}
+.play{margin:14px auto 6px;display:block;min-width:200px;min-height:64px;font-size:1.4rem;font-weight:700;
+  background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 34px}
+.larare{margin-top:16px;text-align:left;background:#fff;border:1px solid var(--kant);border-radius:12px;padding:12px 16px}
+.larare h2{font-size:1rem;margin:.2rem 0 .5rem;color:var(--accent)}
+.larare p{font-size:.9rem;line-height:1.45;color:var(--damp);margin:.4rem 0}
+.version{font-size:.8rem;color:var(--damp);margin:.7rem 0 0;text-align:center}
+
+/* ---------- HUD: Kottens hörn uppe till vänster lämnas tomt ---------- */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px 4px 92px;min-height:70px}
+#nivaKnapp{min-height:48px;min-width:48px;font-size:1.2rem;font-weight:700;background:#fff;
+  border:2px solid var(--kant);border-radius:12px;padding:6px 14px;color:var(--ink)}
+.stjarna{color:var(--guld);font-size:1.5rem;line-height:1}
+#stjarnText{font-weight:700;font-size:1.25rem;min-width:1.4em}
+#prickar{margin-left:auto;display:flex;gap:6px;align-items:center}
+#prickar i{width:12px;height:12px;border-radius:50%;background:var(--kant);display:inline-block}
+#prickar i.fylld{background:var(--guld)}
+#ljud{min-height:48px;min-width:48px;font-size:1.2rem;background:#fff;border:2px solid var(--kant);border-radius:12px}
+
+/* ---------- spelplan ---------- */
+#spel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 14px 10px;overflow:hidden}
+#uppdrag{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--kant);border-radius:14px;padding:6px 10px;flex:0 0 auto}
+#kotten{width:44px;height:44px;flex:0 0 auto}
+#kotten svg{width:44px;height:44px;display:block}
+#uppdragstext{font-size:1.05rem;font-weight:600;margin:0;flex:1 1 auto}
+#lasIgen{min-height:44px;min-width:44px;font-size:1.05rem;background:#F2ECE0;color:var(--ink);
+  border:1px solid var(--kant);border-radius:10px;padding:4px 12px;flex:0 0 auto}
+
+#alfabetet{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;flex:0 0 auto;padding:2px 0}
+#alfabetet span{font-size:.86rem;color:var(--damp);background:#fff;border:1px solid var(--kant);
+  border-radius:6px;padding:1px 4px;line-height:1.35}
+
+#hyllsektion{flex:0 0 auto}
+#hylla{display:flex;gap:10px;justify-content:center;align-items:stretch;padding:8px 6px 10px;
+  border-bottom:6px solid var(--accent2);border-radius:4px;min-height:96px}
+.plats{flex:1 1 0;max-width:230px;min-height:76px;border:2px dashed var(--kant);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;background:#fff}
+.plats.fylld{border-style:solid;border-color:var(--gron);background:#EAF4EA}
+.plats .tomt{width:26px;height:26px;border-radius:50%;background:#F2ECE0}
+
+#ladasektion{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+#lada{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center;width:100%;
+  background:#F5EFE3;border:1px solid var(--kant);border-radius:16px;padding:12px;min-height:96px}
+
+.ordkort{min-height:72px;min-width:132px;font-size:1.55rem;font-weight:600;letter-spacing:.4px;
+  background:#fff;border:2px solid var(--kant);border-radius:14px;padding:10px 18px;color:var(--ink)}
+.ordkort .forsta{color:var(--accent);font-weight:800}
+.ordkort.satt{border-color:var(--gron);background:#fff;box-shadow:none}
+.ordkort:active{background:#F2ECE0}
+.ordkort.skaka{animation:skaka .4s ease}
+.ordkort.puls{animation:puls 1s ease-in-out infinite}
+@keyframes skaka{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(79,143,82,0)}50%{box-shadow:0 0 0 8px rgba(79,143,82,.30)}}
+
+#svarstext{font-size:1.02rem;line-height:1.4;margin:0;color:var(--ink);flex:0 1 auto;overflow:auto;text-align:center}
+#svarstext.tom{display:none}
+#nastarad{flex:0 0 auto;display:flex;justify-content:center}
+#nasta{min-height:56px;min-width:170px;font-size:1.15rem;font-weight:700;background:var(--accent);color:#fff;
+  border:0;border-radius:14px;padding:10px 26px}
+
+/* ---------- slutruta (ogenomskinlig, täcker HUD) ---------- */
+#ruta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--papper)}
+.ruteinre{text-align:center;padding:20px}
+#rutaKotte svg{width:132px;height:132px;display:block;margin:0 auto 8px}
+#rutaText{font-size:1.25rem;margin:.4rem 0;color:var(--ink)}
+#rutaSiffra{font-size:2rem;font-weight:800;color:var(--guld);margin:.2rem 0 .8rem}
+#rutaKnapp{min-height:72px;min-width:120px;font-size:1.6rem;background:var(--accent);color:#fff;
+  border:0;border-radius:16px;padding:12px 28px}
+
+@media (max-width:520px){
+  #hud{padding-left:84px;gap:8px}
+  #spel{padding:10px 8px 8px;gap:6px}
+  #uppdragstext{font-size:.95rem}
+  #alfabetet span{font-size:.72rem;padding:0 3px}
+  #hylla{gap:6px;padding:6px 2px 8px;min-height:80px}
+  .plats{min-height:62px}
+  .ordkort{min-height:60px;min-width:104px;font-size:1.3rem;padding:8px 12px}
+  #lada{gap:8px;padding:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ordkort.puls,.ordkort.skaka{animation:none}
+}

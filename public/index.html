@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bokstavsordningen – alfabetet och alfabetisk ordning, svenska åk 1–3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-05">
+<meta name="description" content="Alfabetet och alfabetisk ordning i svenska åk 1–3: orden ligger i en låda och barnet trycker på det ord som kommer först, så byggs hyllan i bokstavsordning. Tre nivåer, förinspelad röst och förklaring efter varje runda.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Bokstavsordningen</h1>
+    <p class="starttext">Orden ligger i en låda. Tryck på det ord som kommer först i alfabetet – då flyttar det upp på hyllan. Fortsätt tills hela hyllan står i bokstavsordning. Alfabetet står högst upp som hjälp, och varje ord läses upp när du trycker på det.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 1–3. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, svenska åk 1–3:</strong> ”Alfabetet och alfabetisk ordning.” (SV.1-3.1.7)</p>
+      <p>Appen tränar att ordna ord efter alfabetet. Nivå 1 har tre ord som börjar på olika bokstäver, så att första bokstaven räcker. Nivå 2 har tre ord som börjar på samma bokstav – då måste eleven jämföra andra bokstaven. Nivå 3 har fyra ord och blandar in å, ä och ö, som kommer efter z i det svenska alfabetet.</p>
+      <p>Varje tryck rättas direkt: rätt ord flyttar upp på hyllan, fel ord studsar tillbaka med en uppmaning. Efter två fel pulserar rätt ord. Stjärnan delas ut när hela rundan klarats utan fel, och förklaringen efteråt säger vilken ordning orden fick och varför.</p>
+      <p>All text skrivs ut på skärmen, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst).</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-05</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="uppdrag">
+    <div id="kotten" aria-hidden="true"></div>
+    <p id="uppdragstext">Nivå 1 · Tryck på ordet som kommer först.</p>
+    <button id="lasIgen" type="button" aria-label="Lyssna igen">🔈</button>
+  </div>
+  <div id="alfabetet" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span><span>i</span><span>j</span><span>k</span><span>l</span><span>m</span><span>n</span><span>o</span><span>p</span><span>q</span><span>r</span><span>s</span><span>t</span><span>u</span><span>v</span><span>w</span><span>x</span><span>y</span><span>z</span><span>å</span><span>ä</span><span>ö</span></div>
+  <section id="hyllsektion" aria-label="Hyllan">
+    <div id="hylla"></div>
+  </section>
+  <section id="ladasektion" aria-label="Orden i lådan">
+    <div id="lada" role="group"></div>
+  </section>
+  <p id="svarstext" aria-live="polite"></p>
+  <div id="nastarad" hidden><button id="nasta" type="button">Nästa</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Spela igen">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
